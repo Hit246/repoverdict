@@ -23,7 +23,11 @@ function extractOwnerRepo(repoUrl: string) {
 }
 
 function getApiBaseUrl() {
+  // 1. Explicit production URL (most reliable)
+  if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL
+  // 2. Vercel auto-inject fallback
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  // 3. Local dev
   return "http://localhost:3000"
 }
 
